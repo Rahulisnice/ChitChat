@@ -11,7 +11,7 @@ export const textMessageController = async (req, res) => {
 
     //check credit
     if (req.user.credits < 1) {
-      res.json({
+      return res.json({
         success: false,
         message: "You don't have enough credits to use this feature",
       });
@@ -28,7 +28,7 @@ export const textMessageController = async (req, res) => {
     });
 
     const { choices } = await openai.chat.completions.create({
-      model: "gemini-2.0-flash",
+      model: "gemini-2.5-flash",
       messages: [
         {
           role: "user",
@@ -50,7 +50,7 @@ export const textMessageController = async (req, res) => {
 
     await User.updateOne({ _id: userId }, { $inc: { credits: -1 } });
   } catch (error) {
-    res.json({ success: false, messgae: error.message });
+    return res.json({ success: false, message: error.message });
   }
 };
 
@@ -69,7 +69,7 @@ export const imageMessageController = async (req, res) => {
 
     //check credit
     if (req.user.credits < 2) {
-      res.json({
+      return res.json({
         success: false,
         message: "You don't have enough credits to use this feature",
       });
@@ -129,6 +129,6 @@ export const imageMessageController = async (req, res) => {
 
     await User.updateOne({ _id: userId }, { $inc: { credits: -2 } });
   } catch (error) {
-    res.json({ success: false, message: error.message });
+    return res.json({ success: false, message: error.message });
   }
 };
